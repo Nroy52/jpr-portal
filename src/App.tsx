@@ -22,19 +22,24 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-// Origin lock for https://jaireddy.uk/portal
-const ALLOWED_ORIGINS = ["https://jaireddy.uk", "https://www.jaireddy.uk"];
+// Allow-list domains via env: VITE_ALLOWED_ORIGINS="https://domain1,https://domain2"
+const ALLOWED_ORIGINS =
+  (import.meta.env.VITE_ALLOWED_ORIGINS as string | undefined)
+    ?.split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean) ?? [];
 
 const OriginGuard = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const origin = window.location.origin;
     const isDev = import.meta.env.DEV;
+    const shouldEnforce = !isDev && ALLOWED_ORIGINS.length > 0;
     
-    if (!isDev && !ALLOWED_ORIGINS.includes(origin)) {
+    if (shouldEnforce && !ALLOWED_ORIGINS.includes(origin)) {
       document.body.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:system-ui;flex-direction:column;gap:1rem;">
           <h1 style="color:#991b1b;font-size:2rem;">Access Denied</h1>
-          <p style="color:#666;">This portal is only accessible at <strong>https://jaireddy.uk/portal</strong></p>
+          <p style="color:#666;">This portal is only accessible from approved domains.</p>
         </div>
       `;
     }
@@ -60,10 +65,7 @@ const withDashboardLayout = (page: ReactNode) => (
 );
 
 const App = () => {
-  // Use /portal basename only in production, root in development
-  const isPortalPath =
-    typeof window !== "undefined" && window.location.pathname.startsWith("/portal");
-  const basename = import.meta.env.PROD || isPortalPath ? "/portal" : "/";
+  const basePath = (import.meta.env.VITE_BASE_PATH as string | undefined) ?? "/";
   
   return (
     <QueryClientProvider client={queryClient}>
@@ -71,7 +73,7 @@ const App = () => {
         <OriginGuard>
           <Toaster />
           <Sonner />
-          <BrowserRouter basename={basename}>
+          <BrowserRouter basename={basePath}>
             <AuthProvider>
               <Routes>
                 <Route path="/" element={<Landing />} />
