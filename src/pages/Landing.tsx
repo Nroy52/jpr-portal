@@ -1,90 +1,97 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Shield, Target, Users } from 'lucide-react';
+import jprLogo from '@/assets/jaisirlogo.png';
+import shadowImage from '@/assets/shadow-image.jpeg';
 
 const Landing = () => {
+  const navigate = useNavigate();
+
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 gradient-hero opacity-95" />
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bTAtNHYyaDJ2LTJoLTJ6bS0yMCAwdjJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnptMCA0djJoMnYtMmgtMnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-10" />
+    <div className="min-h-screen relative overflow-hidden bg-black">
+      {/* Shadow image on the left side */}
+      <div
+        className="absolute left-0 top-0 bottom-0 w-1/3 bg-cover bg-center opacity-50"
+        style={{ backgroundImage: `url(${shadowImage})` }}
+      />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center animate-fade-in">
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight">
-            Dr Jai Prathap Reddy
-          </h1>
+      {/* Gradient overlay from left */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/90 to-black" />
 
-          <p className="text-lg text-white/80 mb-12 max-w-2xl mx-auto">
-            A comprehensive executive operating system built for
-            <span className="font-semibold text-[hsl(var(--gold))]"> Dr (Maj) Jai Prathap Reddy</span>
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link to="/login">
-              <Button size="lg" className="bg-white text-[hsl(var(--navy))] hover:bg-white/90 text-lg px-8 py-6 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300">
-                Access Portal
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-
-            <Link to="/signup">
-              <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white/10 text-lg px-8 py-6 rounded-xl backdrop-blur-sm">
-                Create Account
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-24 px-6 bg-background">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 animate-slide-up">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Executive Command Center</h2>
-            <p className="text-xl text-muted-foreground">Built for leaders who demand excellence</p>
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
+        <div className="max-w-4xl w-full text-center space-y-8 animate-fade-in">
+          {/* Logo */}
+          <div className="flex justify-center mb-12">
+            <div className="relative">
+              <img
+                src={jprLogo}
+                alt="JPR Logo"
+                className="w-48 h-48 lg:w-64 lg:h-64 object-contain"
+                style={{ filter: 'drop-shadow(0 0 40px hsl(var(--gold) / 0.6))' }}
+              />
+              <div
+                className="absolute inset-0 blur-3xl opacity-40"
+                style={{ background: 'radial-gradient(circle, hsl(var(--gold) / 0.8) 0%, transparent 70%)' }}
+              />
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-card p-8 rounded-2xl border shadow-lg hover:shadow-xl transition-shadow animate-slide-up">
-              <div className="h-12 w-12 rounded-xl gradient-primary flex items-center justify-center mb-4">
-                <Shield className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Role-Based Access</h3>
-              <p className="text-muted-foreground">
-                Secure authentication system with CEO, Director, Admin, and Staff roles. Your data, your control.
+          {/* Name and Bio */}
+          <div className="space-y-6">
+            <h1
+              className="text-5xl lg:text-7xl font-bold text-foreground"
+              style={{ color: 'hsl(var(--gold))', textShadow: '0 0 30px rgba(205, 164, 52, 0.4)' }}
+            >
+              Jai Prathap Reddy
+            </h1>
+
+            <p
+              className="text-xl lg:text-2xl font-semibold"
+              style={{ color: 'hsl(var(--gold))' }}
+            >
+              Dentist, Army Major (retd), Visionary CEO,<br />
+              Vishwa Guru in Becoming
+            </p>
+
+            <div className="pt-2 pb-2">
+              <p
+                className="text-base lg:text-lg"
+                style={{ color: 'hsl(var(--gold) / 0.8)' }}
+              >
+                Two times Global Excellence Award<br />
+                by the UK Parliament
               </p>
             </div>
 
-            <div className="bg-card p-8 rounded-2xl border shadow-lg hover:shadow-xl transition-shadow animate-slide-up" style={{ animationDelay: '0.1s' }}>
-              <div className="h-12 w-12 rounded-xl gradient-ceo flex items-center justify-center mb-4 shadow-ceo">
-                <Target className="h-6 w-6 text-[hsl(var(--navy))]" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3">CEO Dashboard</h3>
-              <p className="text-muted-foreground">
-                Exclusive executive insights with net worth tracking, OKRs, priority alerts, and AI-powered notes.
-              </p>
-            </div>
+            <blockquote
+              className="text-xl lg:text-2xl italic font-semibold pt-6 max-w-2xl mx-auto"
+              style={{ color: 'hsl(var(--gold))', borderTop: '1px solid hsl(var(--gold) / 0.3)' }}
+            >
+              &quot;Crowned by Dharma. Guided by Vision.<br />
+              Rising as VishwaGuru.&quot;
+            </blockquote>
+          </div>
 
-            <div className="bg-card p-8 rounded-2xl border shadow-lg hover:shadow-xl transition-shadow animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              <div className="h-12 w-12 rounded-xl gradient-primary flex items-center justify-center mb-4">
-                <Users className="h-6 w-6 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Team Collaboration</h3>
-              <p className="text-muted-foreground">
-                Contacts, tasks, messages, and reviews. Everything your organization needs in one place.
-              </p>
-            </div>
+          {/* CTA */}
+          <div className="pt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button
+              onClick={() => navigate('/login')}
+              size="lg"
+              variant="outline"
+              className="border-2 px-10 py-6 text-lg shadow-lg transition-transform duration-200 hover:-translate-y-1"
+              style={{
+                borderColor: 'hsl(var(--gold))',
+                color: 'hsl(var(--gold))',
+                backgroundColor: 'transparent',
+              }}
+            >
+              Explore the Vision
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
           </div>
         </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-muted-foreground">Copyright 2025 Dr (Maj) Jai Prathap Reddy</p>
-        </div>
-      </footer>
+      </div>
     </div>
   );
 };
